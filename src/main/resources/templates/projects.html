@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Crud Manager - Projetos de Extensão</title>
+</head>
+<body>
+    <div class="container my-2">
+        <h1>Projetos de Extensão</h1>
+        
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${mensagem}">
+            <span th:text="${mensagem}"></span>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div>               
+            <a class="btn btn-success btn-sm mb-3 float-right" th:href="@{/projects/form}">
+                Adicionar Projeto
+            </a>
+            <a class="btn btn-secondary btn-sm mb-3 float-left" th:href="@{/}">
+                Voltar ao Menu
+            </a>
+        </div>
+        <table class="table table-striped table-responsive-md">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Coordenador</th>
+                    <th>Público-Alvo</th>
+                    <th>Área de Ação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${projetos}">
+                    <td th:text="${p.title}"></td>
+                    <td th:text="${p.coordinator}"></td>
+                    <td th:text="${p.targetAudience}"></td>
+                    <td th:text="${p.actionArea.name + ' (' + p.actionArea.code + ')'}"></td>
+                    <td>
+                        <a class="btn btn-primary" th:href="@{/projects/{id}(id=${p.id})}">Alterar</a>
+                        <a class="btn btn-danger" th:href="@{/projects/delete/{id}(id=${p.id})}">Excluir</a>          
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

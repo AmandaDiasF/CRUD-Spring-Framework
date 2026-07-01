@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>CRUD Manager - Sistema de Gestão</title>
+</head>
+<body class="bg-light">
+    <div class="container my-5 text-center">
+        <div class="jumbotron shadow-sm bg-white">
+            <h1 class="display-4 text-primary">CRUD Manager</h1>
+            <p class="lead text-muted">Sistema integrado de gerenciamento acadêmico e de usuários.</p>
+            
+            <form th:action="@{/logout}" method="post" class="mb-3">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Sair do Sistema</button>
+            </form>
+            
+            <hr class="my-4">
+            
+            <h3 class="mb-4 text-secondary">Selecione o Módulo desejado:</h3>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <h5 class="card-title font-weight-bold">Gerenciamento de Usuários</h5>
+                            <p class="card-text text-muted">Cadastro de usuários do sistema e seus respectivos endereços residenciais.</p>
+                            <a th:href="@{/users}" class="btn btn-primary btn-block mt-3">Acessar Usuários</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <h5 class="card-title font-weight-bold">Projetos de Extensão</h5>
+                            <p class="card-text text-muted">Controle dos projetos institucionais vigentes e vinculação com áreas de ação temática.</p>
+                            <a th:href="@{/projects}" class="btn btn-success btn-block mt-3">Acessar Projetos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
