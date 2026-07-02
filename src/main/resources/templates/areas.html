@@ -1,0 +1,56 @@
+x<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Crud Manager - Áreas de Ação</title>
+</head>
+<body>
+    <div class="container my-2">
+        <h1>Áreas de Ação Temática</h1>
+        
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${mensagem}">
+            <span th:text="${mensagem}"></span>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${erro}">
+            <span th:text="${erro}"></span>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        <div>               
+            <a class="btn btn-warning btn-sm mb-3 float-right" th:href="@{/areas/form}">
+                Adicionar Área
+            </a>
+            <a class="btn btn-secondary btn-sm mb-3 float-left" th:href="@{/}">
+                Voltar ao Menu
+            </a>
+        </div>
+        <table class="table table-striped table-responsive-md">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nome da Área</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${areas}">
+                    <td th:text="${a.code}"></td>
+                    <td th:text="${a.name}"></td>
+                    <td th:text="${a.description}"></td>
+                    <td>
+                        <a class="btn btn-primary" th:href="@{/areas/{id}(id=${a.id})}">Alterar</a>
+                        <a class="btn btn-danger" th:href="@{/areas/delete/{id}(id=${a.id})}">Excluir</a>          
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

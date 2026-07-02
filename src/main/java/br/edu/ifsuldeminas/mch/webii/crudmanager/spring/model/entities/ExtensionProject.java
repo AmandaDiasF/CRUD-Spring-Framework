@@ -1,15 +1,15 @@
 package br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.entities;
 
-import org.hibernate.validator.constraints.Length;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.validation.Valid;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-@Entity(name = "projetos")
+@Entity(name = "projetos_ext") // Nome de tabela novo para forçar criação limpa
 public class ExtensionProject {
 
 	@Id
@@ -25,8 +25,9 @@ public class ExtensionProject {
 	@NotBlank(message = "O público-alvo não pode ser vazio.")
 	private String targetAudience;
 
-	@OneToOne(optional = false)
-	@Valid
+	@ManyToOne
+	@JoinColumn(name = "action_area_id", nullable = false) // Define coluna explicitamente e remove unicidade
+	@NotNull(message = "A área de ação deve ser selecionada.")
 	private ActionArea actionArea;
 
 	public ExtensionProject() {}

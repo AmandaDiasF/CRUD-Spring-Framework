@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Crud Manager - Formulário de Área</title>
+</head>
+<body>
+    <div class="container my-2">
+        <h2>Área de Ação Temática</h2>
+        <form th:action="@{/areas/save}" method="POST" th:object="${area}">
+            <input type="hidden" id="id" th:field="*{id}">
+            
+            <span class="text-danger" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
+            <input type="text" placeholder="Código (ex: EXT-01)" class="form-control mb-4 col-4" th:field="*{code}">
+            
+            <span class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            <input type="text" placeholder="Nome da Área" class="form-control mb-4 col-4" th:field="*{name}"> 
+            
+            <span class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            <input type="text" placeholder="Descrição da Área de Atuação" class="form-control mb-4 col-4" th:field="*{description}">
+            
+            <button type="submit" class="btn btn-warning col-2">Salvar Área</button>
+        </form>
+        <hr>
+        <a th:href="@{/areas}">Voltar para Lista</a>
+    </div>
+</body>
+</html>

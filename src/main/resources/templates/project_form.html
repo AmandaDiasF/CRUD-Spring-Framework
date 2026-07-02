@@ -9,7 +9,6 @@
         <h2>Projeto de Extensão</h2>
         <form th:action="@{/projects/save}" method="POST" th:object="${project}">
             <input type="hidden" id="id" th:field="*{id}">
-            <input type="hidden" th:field="*{actionArea.id}">
             
             <span class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
             <input type="text" placeholder="Título do Projeto" class="form-control mb-4 col-4" th:field="*{title}"> 
@@ -21,18 +20,15 @@
             <input type="text" placeholder="Público-Alvo" class="form-control mb-4 col-4" th:field="*{targetAudience}">
                    
             <hr>
-            <h4>Área de Ação</h4>
+            <h4>Selecione a Área de Ação</h4>
+            <span class="text-danger" th:if="${#fields.hasErrors('actionArea')}" th:errors="*{actionArea}"></span>
+            <select class="form-control mb-4 col-4" th:field="*{actionArea}">
+                <option value="">-- Escolha uma Área --</option>
+                <option th:each="area : ${areas}" th:value="${area.id}" th:text="${area.name} + ' (' + ${area.code} + ')'"></option>
+            </select>
             
-            <span class="text-danger" th:if="${#fields.hasErrors('actionArea.name')}" th:errors="*{actionArea.name}"></span>
-            <input type="text" placeholder="Nome da Área Temática" class="form-control mb-4 col-4" th:field="*{actionArea.name}">
-            
-            <span class="text-danger" th:if="${#fields.hasErrors('actionArea.code')}" th:errors="*{actionArea.code}"></span>
-            <input type="text" placeholder="Código (ex: EXT-01)" class="form-control mb-4 col-4" th:field="*{actionArea.code}">
-            
-            <span class="text-danger" th:if="${#fields.hasErrors('actionArea.description')}" th:errors="*{actionArea.description}"></span>
-            <input type="text" placeholder="Descrição Breve" class="form-control mb-4 col-4" th:field="*{actionArea.description}">
-            
-            <button type="submit" class="btn btn-success col-2">Salvar</button>
+            <br>
+            <button type="submit" class="btn btn-success col-2">Salvar Projeto</button>
         </form>
         <hr>
         <a th:href="@{/projects}">Voltar para Lista</a>

@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.entities.ActionArea;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.entities.ExtensionProject;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.repositories.ActionAreaRepository;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.repositories.ExtensionProjectRepository;
@@ -35,27 +35,25 @@ public class ExtensionProjectController {
 	}
 
 	@GetMapping("/projects/form")
-	public String projectForm(@ModelAttribute("project") ExtensionProject project) {
+	public String projectForm(@ModelAttribute("project") ExtensionProject project, Model model) {
+		model.addAttribute("areas", actionAreaRepository.findAll());
 		return "project_form";
 	}
 
 	@PostMapping("/projects/save")
 	public String projectSave(@ModelAttribute("project") @Valid ExtensionProject project, 
 	                          BindingResult errors, 
-	                          org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+	                          Model model,
+	                          RedirectAttributes redirectAttributes) {
 		
 		if (errors.hasErrors()) {
+			model.addAttribute("areas", actionAreaRepository.findAll());
 			return "project_form";
 		}
 		
-		// Descobre se é um novo projeto ou uma alteração verificando se o ID já existe
 		boolean isAlteracao = project.getId() != null;
-		
-		actionAreaRepository.save(project.getActionArea());
-		actionAreaRepository.flush();
 		projectRepository.save(project);
 
-		// Envia a mensagem dinâmica
 		if (isAlteracao) {
 			redirectAttributes.addFlashAttribute("mensagem", "Projeto alterado com sucesso!");
 		} else {
@@ -64,6 +62,7 @@ public class ExtensionProjectController {
 
 		return "redirect:/projects";
 	}
+
 	@GetMapping("/projects/{id}")
 	public String projectUpdate(@PathVariable("id") Integer id, Model model) {
 		Optional<ExtensionProject> projectOpt = projectRepository.findById(id);
@@ -72,20 +71,17 @@ public class ExtensionProjectController {
 			project = projectOpt.get();
 		}
 		model.addAttribute("project", project);
+		model.addAttribute("areas", actionAreaRepository.findAll());
 		return "project_form";
 	}
+
 	@GetMapping("/projects/delete/{id}")
 	public String projectDelete(@PathVariable("id") Integer id, 
-	                            org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) { // <- Adicionado aqui
+	                            RedirectAttributes redirectAttributes) {
 		
 		Optional<ExtensionProject> projectOpt = projectRepository.findById(id);
-		
 		if (projectOpt.isPresent()) {
-			ActionArea area = projectOpt.get().getActionArea();
 			projectRepository.delete(projectOpt.get());
-			actionAreaRepository.delete(area);
-			
-			// Mensagem de feedback ao excluir
 			redirectAttributes.addFlashAttribute("mensagem", "Projeto excluído com sucesso!");
 		}
 		

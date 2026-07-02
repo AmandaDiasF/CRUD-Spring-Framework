@@ -22,7 +22,6 @@ public class InitializeDataBase implements CommandLineRunner {
 	@Autowired
 	private AdrressRepository adrressRepository;
 	
-	// Adicionando as injeções de dependência para os Projetos
 	@Autowired
 	private ActionAreaRepository actionAreaRepository;
 	
@@ -31,6 +30,10 @@ public class InitializeDataBase implements CommandLineRunner {
 	
 	@Override
 	public void run(String... args) throws Exception {
+		
+		// ---------------------------------------------------------
+		// Inicialização dos Dados de Endereços e Usuários
+		// ---------------------------------------------------------
 		Address aEmerson = new Address();
 		aEmerson.setPlace("Rua emerson");
 		aEmerson.setNumber("10");
@@ -49,7 +52,6 @@ public class InitializeDataBase implements CommandLineRunner {
 		aAna.setZipCode("132000");
 		adrressRepository.save(aAna);
 		
-		// Consolida a tupla no banco
 		adrressRepository.flush();
 				
 		User emerson = new User();
@@ -75,21 +77,46 @@ public class InitializeDataBase implements CommandLineRunner {
 		userRepository.save(ana);
 		
 		// ---------------------------------------------------------
-		// Inicialização dos Dados de Projetos de Extensão
+		// Inicialização Independente de Áreas de Ação Temática
 		// ---------------------------------------------------------
-		
 		ActionArea areaSocial = new ActionArea();
 		areaSocial.setName("Inovação Social e Microcrédito");
 		areaSocial.setCode("EXT-001");
 		areaSocial.setDescription("Foco em capacitação, capital e comunidade para autonomia financeira.");
 		actionAreaRepository.save(areaSocial);
+		
+		ActionArea areaTecnologia = new ActionArea();
+		areaTecnologia.setName("Inclusão Digital e Tecnologia");
+		areaTecnologia.setCode("EXT-002");
+		areaTecnologia.setDescription("Desenvolvimento de software e letramento digital para a comunidade.");
+		actionAreaRepository.save(areaTecnologia);
+		
+		ActionArea areaEducacao = new ActionArea();
+		areaEducacao.setName("Educação e Cultura");
+		areaEducacao.setCode("EXT-003");
+		areaEducacao.setDescription("Projetos de reforço escolar e resgate de tradições folclóricas locais.");
+		actionAreaRepository.save(areaEducacao);
+
+		// Consolida as áreas no banco para poderem ser usadas nos projetos
 		actionAreaRepository.flush();
 		
+		// ---------------------------------------------------------
+		// Inicialização dos Projetos de Extensão
+		// ---------------------------------------------------------
 		ExtensionProject projetoEnedina = new ExtensionProject();
 		projetoEnedina.setTitle("Projeto Enedina - Empreendedorismo e Inclusão");
 		projetoEnedina.setCoordinator("Profa. Luana");
 		projetoEnedina.setTargetAudience("Mulheres empreendedoras em busca de capacitação");
+		// Vincula à área 1
 		projetoEnedina.setActionArea(areaSocial);
 		projectRepository.save(projetoEnedina);
+		
+		ExtensionProject projetoInclusao = new ExtensionProject();
+		projetoInclusao.setTitle("Oficinas de Lógica e Sistemas Web");
+		projetoInclusao.setCoordinator("Prof. Carlos");
+		projetoInclusao.setTargetAudience("Jovens de escolas públicas da região");
+		// Vincula à área 2
+		projetoInclusao.setActionArea(areaTecnologia);
+		projectRepository.save(projetoInclusao);
 	}
 }
