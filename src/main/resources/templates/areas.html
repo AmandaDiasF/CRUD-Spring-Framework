@@ -1,4 +1,4 @@
-x<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <div th:replace="~{cabecalho :: head}"></div>
@@ -23,7 +23,7 @@ x<!DOCTYPE html>
         </div>
 
         <div>               
-            <a class="btn btn-warning btn-sm mb-3 float-right" th:href="@{/areas/form}">
+            <a class="btn btn-primary btn-sm mb-3 float-right" th:href="@{/areas/form}">
                 Adicionar Área
             </a>
             <a class="btn btn-secondary btn-sm mb-3 float-left" th:href="@{/}">
@@ -45,8 +45,12 @@ x<!DOCTYPE html>
                     <td th:text="${a.name}"></td>
                     <td th:text="${a.description}"></td>
                     <td>
-                        <a class="btn btn-primary" th:href="@{/areas/{id}(id=${a.id})}">Alterar</a>
-                        <a class="btn btn-danger" th:href="@{/areas/delete/{id}(id=${a.id})}">Excluir</a>          
+                        <a class="btn btn-warning" th:href="@{/areas/{id}(id=${a.id})}">Alterar</a>
+                        
+                        <form th:action="@{/areas/delete/{id}(id=${a.id})}" method="POST" class="d-inline" 
+                              onsubmit="return confirm('Tem certeza que deseja excluir esta área de ação?');">
+                            <button type="submit" class="btn btn-danger">Excluir</button>
+                        </form>         
                     </td>
                 </tr>
             </tbody>

@@ -39,8 +39,12 @@
                     <td th:text="${p.targetAudience}"></td>
                     <td th:text="${p.actionArea.name + ' (' + p.actionArea.code + ')'}"></td>
                     <td>
-                        <a class="btn btn-primary" th:href="@{/projects/{id}(id=${p.id})}">Alterar</a>
-                        <a class="btn btn-danger" th:href="@{/projects/delete/{id}(id=${p.id})}">Excluir</a>          
+                        <a class="btn btn-warning" th:href="@{/projects/{id}(id=${p.id})}">Alterar</a>
+                        
+                        <form th:action="@{/projects/delete/{id}(id=${p.id})}" method="POST" class="d-inline" 
+                              onsubmit="return confirm('Tem certeza que deseja excluir este projeto de extensão irreversivelmente?');">
+                            <button type="submit" class="btn btn-danger">Excluir</button>
+                        </form>
                     </td>
                 </tr>
             </tbody>

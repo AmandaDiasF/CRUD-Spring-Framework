@@ -32,7 +32,7 @@
 						<td th:text="${user.gender}"></td>
 						<td th:text="${user.address.place + ', nº: ' + user.address.number + ', CEP: ' + user.address.zipCode}"></td>
 						<td>
-							<a class="btn btn-primary"
+							<a class="btn btn-warning"
 							   th:href="@{/users/{id}(id=${user.id})}">
 								Alterar
 							</a>

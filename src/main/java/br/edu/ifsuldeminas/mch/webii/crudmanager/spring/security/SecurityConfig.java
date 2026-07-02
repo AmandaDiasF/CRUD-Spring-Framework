@@ -14,24 +14,24 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Bean
+	@Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests((requests) -> requests
-                .anyRequest().authenticated() // Bloqueia todas as telas do sistema
+                .anyRequest().authenticated()
             )
             .formLogin((form) -> form
-                .defaultSuccessUrl("/", true) // Vai para o menu principal após logar
+                .loginPage("/login") // Removi a pagina padrão e redirecionei para o login.html
+                .defaultSuccessUrl("/", true)
                 .permitAll()
             )
             .logout((logout) -> logout
-                .logoutSuccessUrl("/login?logout") // Volta para o login ao sair
+                .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );
 
         return http.build();
     }
-
     @Bean
     public UserDetailsService userDetailsService() {
         // Cria o usuário "chumbado" no código para você acessar o sistema

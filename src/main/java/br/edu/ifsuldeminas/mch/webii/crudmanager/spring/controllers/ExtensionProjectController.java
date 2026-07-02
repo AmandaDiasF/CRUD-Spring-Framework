@@ -75,9 +75,9 @@ public class ExtensionProjectController {
 		return "project_form";
 	}
 
-	@GetMapping("/projects/delete/{id}")
+	@PostMapping("/projects/delete/{id}") // 
 	public String projectDelete(@PathVariable("id") Integer id, 
-	                            RedirectAttributes redirectAttributes) {
+	                            org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
 		
 		Optional<ExtensionProject> projectOpt = projectRepository.findById(id);
 		if (projectOpt.isPresent()) {
@@ -85,6 +85,6 @@ public class ExtensionProjectController {
 			redirectAttributes.addFlashAttribute("mensagem", "Projeto excluído com sucesso!");
 		}
 		
-		return "redirect:/projects";
+		return "redirect:/projects"; 
 	}
 }

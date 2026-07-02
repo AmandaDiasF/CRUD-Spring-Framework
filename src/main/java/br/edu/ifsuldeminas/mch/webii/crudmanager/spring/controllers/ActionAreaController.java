@@ -67,7 +67,7 @@ public class ActionAreaController {
         return "area_form";
     }
 
-    @GetMapping("/areas/delete/{id}")
+    @PostMapping("/areas/delete/{id}")
     public String areaDelete(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
         try {
             Optional<ActionArea> areaOpt = actionAreaRepository.findById(id);
